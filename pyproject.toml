@@ -1,0 +1,116 @@
+[project]
+name = "paper-pilot"
+version = "0.1.0"
+description = "智能论文阅读助手 - 基于RAG的学术论文问答系统"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+license = {text = "MIT"}
+
+dependencies = [
+    # 核心框架
+    "langchain>=1.1.2",
+    "langchain-community>=0.4.1",
+    "langchain-openai>=1.1.0",
+    "langchain-postgres>=0.0.5",
+    # LLM API (DeepSeek使用OpenAI兼容接口)
+    "openai>=2.9.0",
+    # Embedding模型 (BGE)
+    "sentence-transformers>=2.2.0",
+    # 向量数据库
+    "chromadb>=1.3.5",
+    # PostgreSQL
+    "psycopg[binary]>=3.1.0",
+    "psycopg2-binary>=2.9.9",
+    # PDF解析
+    "pymupdf>=1.26.6",
+    "pdfplumber>=0.11.8",
+    # 文本处理
+    "tiktoken>=0.12.0",
+    "nltk>=3.8.1",
+    "rank-bm25>=0.2.2",
+    # Web框架
+    "fastapi>=0.124.0",
+    "uvicorn[standard]>=0.38.0",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.12.0",
+    # SQLAlchemy ORM
+    "sqlalchemy>=2.0.0",
+    "asyncpg>=0.29.0",
+    # 前端
+    "streamlit>=1.52.1",
+    # 工具库
+    "python-dotenv>=1.2.1",
+    "pyyaml>=6.0.3",
+    "loguru>=0.7.3",
+    "requests>=2.31.0",
+    "tqdm>=4.66.0",
+    "langchain-core>=1.1.3",
+    "langchain-ollama>=1.0.1",
+    "python-multipart>=0.0.20",
+    "pytest>=9.0.2",
+    "langchain-deepseek>=1.0.1",
+    "asgiref>=3.11.0",
+    "jieba>=0.42.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.12.0",
+    "ruff>=0.1.0",
+    "mypy>=1.8.0",
+    "ipython>=8.20.0",
+    "jupyter>=1.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.black]
+line-length = 88
+target-version = ['py313']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.venv
+  | build
+  | dist
+  | __pycache__
+)/
+'''
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+]
+ignore = [
+    "E501",  # line too long (handled by black)
+    "B008",  # do not perform function calls in argument defaults
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=src --cov-report=term-missing"
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
